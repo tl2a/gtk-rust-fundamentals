@@ -1,0 +1,8 @@
+[package]
+name = "gtk-rust-libadwaita"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+gtk = { version = "0.7", package = "gtk4" }
+libadwaita = { version = "0.5", features = ["v1_4"] }
