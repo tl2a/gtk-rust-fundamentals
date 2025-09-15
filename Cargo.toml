@@ -1,5 +1,5 @@
 [package]
-name = "gtk-rust-libadwaita"
+name = "gtk_rust_libadwaita"
 version = "0.1.0"
 edition = "2024"
 

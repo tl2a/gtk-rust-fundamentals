@@ -337,14 +337,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "gtk-rust-libadwaita"
-version = "0.1.0"
-dependencies = [
- "gtk4",
- "libadwaita",
-]
-
-[[package]]
 name = "gtk4"
 version = "0.7.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -396,6 +388,14 @@ dependencies = [
  "libc",
  "pango-sys",
  "system-deps",
+]
+
+[[package]]
+name = "gtk_rust_libadwaita"
+version = "0.1.0"
+dependencies = [
+ "gtk4",
+ "libadwaita",
 ]
 
 [[package]]
