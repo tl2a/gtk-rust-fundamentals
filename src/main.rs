@@ -1,8 +1,14 @@
-use gtk::prelude::*;
+mod window;
+
+use gtk::gio;
 use gtk::glib;
-use gtk_rust_libadwaita::window::build_ui;
+use gtk::prelude::*;
+use window::build_ui;
 
 fn main() -> glib::ExitCode {
+    // Load our compiled resources
+    gio::resources_register_include!("compiled.gresource").expect("Failed to register resources.");
+
     // Initialize libadwaita
     libadwaita::init().expect("Failed to initialize libadwaita");
 

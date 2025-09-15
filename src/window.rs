@@ -1,68 +1,88 @@
-use libadwaita::prelude::*;
-use gtk::glib;
+// Required imports for GTK and libadwaita functionality
+use adw::subclass::prelude::*;
+use gtk::glib::{self, Object};
+use gtk::prelude::*;
+use gtk::subclass::prelude::*;
+use libadwaita as adw;
 
-pub fn build_ui(app: &libadwaita::Application) {
-    let window = libadwaita::ApplicationWindow::builder()
-        .application(app)
-        .title("GTK Rust Demo")
-        .default_width(800)
-        .default_height(600)
-        .build();
+// This macro creates a Rust wrapper type around our window implementation.
+// It defines how our custom window type relates to GTK's widget hierarchy.
+glib::wrapper! {
+    pub struct Window(ObjectSubclass<imp::Window>)
+        // List of parent classes our window inherits from
+        @extends adw::ApplicationWindow, gtk::ApplicationWindow, gtk::Window, gtk::Widget,
+        // List of interfaces our window implements
+        @implements gtk::Accessible, gtk::Buildable, gtk::ConstraintTarget, gtk::Native, gtk::Root, gtk::ShortcutManager;
+}
 
-    // Create header bar with sidebar toggle
-    let header = libadwaita::HeaderBar::new();
-    let sidebar_toggle = gtk::ToggleButton::builder()
-        .icon_name("sidebar-show-symbolic")
-        .active(true)
-        .build();
-    header.pack_start(&sidebar_toggle);
+// Public interface for our Window type
+impl Window {
+    pub fn new(app: &adw::Application) -> Self {
+        // Create a new window instance and associate it with the application
+        Object::builder().property("application", app).build()
+    }
+}
 
-    // Create a split view for sidebar
-    let split_view = libadwaita::OverlaySplitView::new();
-    split_view.set_show_sidebar(false);
-    split_view.set_collapsed(false);
+// Private implementation details of our Window
+mod imp {
+    use super::*;
+    use gtk::CompositeTemplate;
 
-    // Create sidebar content
-    let sidebar_box = gtk::Box::new(gtk::Orientation::Vertical, 10);
-    sidebar_box.set_margin_top(10);
-    sidebar_box.set_margin_bottom(10);
-    sidebar_box.set_margin_start(10);
-    sidebar_box.set_margin_end(10);
-    sidebar_box.set_vexpand(true);
-    let sidebar_label = gtk::Label::new(Some("Sidebar Content"));
-    sidebar_box.append(&sidebar_label);
-    split_view.set_sidebar(Some(&sidebar_box));
+    // Define the structure of our window class
+    #[derive(Default, CompositeTemplate)]
+    // Specify the UI template file to use (created with Blueprint)
+    #[template(resource = "/org/gtk_rust_libadwaita/ui/window.ui")]
+    pub struct Window {
+        // These fields correspond to widgets in our UI file that we want to interact with
+        // The id values must match the widget IDs in the UI file
+        #[template_child(id = "split_view")]
+        pub split_view: TemplateChild<adw::OverlaySplitView>,
 
-    // Create main content area with the header
-    let content_box = gtk::Box::new(gtk::Orientation::Vertical, 0);
-    let text_box = gtk::Box::new(gtk::Orientation::Vertical, 10);
-    text_box.set_vexpand(true);
-    text_box.set_margin_top(10);
-    text_box.set_margin_bottom(10);
-    text_box.set_margin_start(10);
-    text_box.set_margin_end(10);
-    text_box.set_halign(gtk::Align::Center);
-    text_box.set_valign(gtk::Align::Center);
-    content_box.append(&header);
-    content_box.append(&text_box);
+        #[template_child(id = "sidebar_toggle")]
+        pub sidebar_toggle: TemplateChild<gtk::ToggleButton>,
+    }
 
-    let about_label = gtk::Label::builder()
-        .label("Welcome to GTK Rust Demo\n\nThis is a simple demonstration of GTK4 with libadwaita")
-        .use_markup(true)
-        .build();
-    text_box.append(&about_label);
-    split_view.set_content(Some(&content_box));
+    // Implementation of the GObject subclass interface
+    #[glib::object_subclass]
+    impl ObjectSubclass for Window {
+        // This name must match the class name in the UI template
+        const NAME: &'static str = "MainWindow";
+        type Type = super::Window;
+        type ParentType = adw::ApplicationWindow;
 
-    // Connect sidebar toggle button
-    sidebar_toggle.connect_toggled(glib::clone!(@weak split_view => move |button| {
-        split_view.set_show_sidebar(button.is_active());
-    }));
+        // Called when the class is initialized
+        fn class_init(klass: &mut Self::Class) {
+            // Bind the template to the class
+            klass.bind_template();
+        }
 
-    // Create the main box to hold everything
-    let main_box = gtk::Box::new(gtk::Orientation::Vertical, 0);
-    // main_box.append(&header);
-    main_box.append(&split_view);
+        // Called for each instance of the window
+        fn instance_init(obj: &glib::subclass::InitializingObject<Self>) {
+            // Initialize the template for this instance
+            obj.init_template();
+        }
+    }
 
-    window.set_content(Some(&main_box));
+    // Required trait implementations for GTK widgets
+    impl ObjectImpl for Window {
+        fn constructed(&self) {
+            // Call parent class's construction handler
+            self.parent_constructed();
+        }
+    }
+
+    // Implement empty traits required for GTK widgets
+    // These could be used to override default widget behavior if needed
+    impl WidgetImpl for Window {}
+    impl WindowImpl for Window {}
+    impl ApplicationWindowImpl for Window {}
+    impl AdwApplicationWindowImpl for Window {}
+}
+
+// Function to create and show the window
+pub fn build_ui(app: &adw::Application) {
+    // Create a new window instance
+    let window = Window::new(app);
+    // Show the window
     window.present();
 }

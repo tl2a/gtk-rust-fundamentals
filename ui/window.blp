@@ -1,0 +1,54 @@
+using Gtk 4.0;
+using Adw 1;
+
+template $MainWindow : Adw.ApplicationWindow {
+  default-width: 800;
+  default-height: 600;
+  title: "GTK Rust Demo";
+
+  content: Adw.OverlaySplitView split_view {
+    collapsed: false;
+    show-sidebar: bind sidebar_toggle.active;
+
+    sidebar: Box {
+      orientation: vertical;
+      spacing: 10;
+      margin-top: 10;
+      margin-bottom: 10;
+      margin-start: 10;
+      margin-end: 10;
+      vexpand: true;
+
+      Label {
+        label: "Sidebar Content";
+      }
+    };
+
+    content: Box {
+      orientation: vertical;
+
+      HeaderBar {
+        [start]
+        ToggleButton sidebar_toggle {
+          icon-name: "sidebar-show-symbolic";
+          active: false;
+        }
+      }
+
+      Box {
+        orientation: vertical;
+        valign: center;
+        halign: center;
+        margin-top: 10;
+        margin-bottom: 10;
+        margin-start: 10;
+        margin-end: 10;
+
+        Label {
+          label: "Welcome to GTK Rust Demo\n\nThis is a simple demonstration of GTK4 with libadwaita";
+          use-markup: true;
+        }
+      }
+    };
+  };
+}
