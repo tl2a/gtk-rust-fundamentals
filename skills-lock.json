@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "skills": {
+    "designing-gnome-ui": {
+      "source": "mhagrelius/dotfiles",
+      "sourceType": "github",
+      "skillPath": ".claude/skills/designing-gnome-ui/SKILL.md",
+      "computedHash": "e79bbce8bdeaa19233cb84e2e8bfb8329782127b61c81e35ae6040d3f71c68b2"
+    },
+    "developing-gtk-apps": {
+      "source": "mhagrelius/dotfiles",
+      "sourceType": "github",
+      "skillPath": ".claude/skills/developing-gtk-apps/SKILL.md",
+      "computedHash": "b69aa2d24add96983f34f545d9c1355d3c383d8b2c434b9749436bbb10b223ae"
+    },
+    "gtk-ui-ux-engineer": {
+      "source": "gotar/opencode-config",
+      "sourceType": "github",
+      "skillPath": "skills/gtk-ui-ux-engineer/SKILL.md",
+      "computedHash": "65d642caaa3497175d18463a4ae111ea832f870b686bdf3151930bfdda7d06e9"
+    },
+    "rust-skills": {
+      "source": "leonardomso/rust-skills",
+      "sourceType": "github",
+      "skillPath": "SKILL.md",
+      "computedHash": "6451366a387b2c62fbebfefc955ae2c88be99fe3a3af739072df96a7fb2d4028"
+    }
+  }
+}

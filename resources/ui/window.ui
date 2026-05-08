@@ -7,9 +7,9 @@ corresponding .blp file and regenerate this file with blueprint-compiler.
 <interface>
   <requires lib="gtk" version="4.0"/>
   <template class="MainWindow" parent="AdwApplicationWindow">
-    <property name="default-width">800</property>
-    <property name="default-height">600</property>
-    <property name="title">GTK Rust Demo</property>
+    <property name="default-width">900</property>
+    <property name="default-height">650</property>
+    <property name="title">LocalSend</property>
     <property name="content">
       <object class="AdwOverlaySplitView" id="split_view">
         <property name="collapsed">false</property>
@@ -41,23 +41,135 @@ corresponding .blp file and regenerate this file with blueprint-compiler.
                     <property name="active">false</property>
                   </object>
                 </child>
+                <child type="end">
+                  <object class="GtkButton" id="start_stop_button">
+                    <property name="label">Start Receiving</property>
+                    <property name="action-name">window.start-stop</property>
+                  </object>
+                </child>
               </object>
             </child>
             <child>
-              <object class="GtkBox">
-                <property name="orientation">1</property>
-                <property name="valign">3</property>
-                <property name="halign">3</property>
-                <property name="margin-top">10</property>
-                <property name="margin-bottom">10</property>
-                <property name="margin-start">10</property>
-                <property name="margin-end">10</property>
+              <object class="GtkNotebook" id="notebook">
+                <property name="show-tabs">true</property>
+                <property name="show-border">true</property>
                 <child>
                   <object class="GtkLabel">
-                    <property name="label">Welcome to GTK Rust Demo
-
-This is a simple demonstration of GTK4 with libadwaita</property>
-                    <property name="use-markup">true</property>
+                    <property name="label">Receive</property>
+                  </object>
+                </child>
+                <child>
+                  <object class="GtkBox">
+                    <property name="orientation">1</property>
+                    <property name="margin-top">10</property>
+                    <property name="margin-bottom">10</property>
+                    <property name="margin-start">10</property>
+                    <property name="margin-end">10</property>
+                    <property name="vexpand">true</property>
+                    <child>
+                      <object class="GtkLabel">
+                        <property name="label">Received Files</property>
+                        <property name="halign">1</property>
+                      </object>
+                    </child>
+                    <child>
+                      <object class="GtkScrolledWindow" id="log_scroll">
+                        <property name="vexpand">true</property>
+                        <property name="hscrollbar-policy">2</property>
+                        <child>
+                          <object class="GtkListBox" id="log_listbox">
+                            <property name="selection-mode">0</property>
+                          </object>
+                        </child>
+                      </object>
+                    </child>
+                  </object>
+                </child>
+                <child>
+                  <object class="GtkLabel">
+                    <property name="label">Send</property>
+                  </object>
+                </child>
+                <child>
+                  <object class="GtkBox">
+                    <property name="orientation">1</property>
+                    <property name="margin-top">10</property>
+                    <property name="margin-bottom">10</property>
+                    <property name="margin-start">10</property>
+                    <property name="margin-end">10</property>
+                    <property name="spacing">15</property>
+                    <child>
+                      <object class="GtkLabel">
+                        <property name="label">File to send:</property>
+                        <property name="halign">1</property>
+                      </object>
+                    </child>
+                    <child>
+                      <object class="GtkBox">
+                        <property name="orientation">0</property>
+                        <property name="spacing">10</property>
+                        <child>
+                          <object class="GtkEntry" id="file_path_entry">
+                            <property name="placeholder-text">Select a file...</property>
+                            <property name="editable">false</property>
+                          </object>
+                        </child>
+                        <child>
+                          <object class="GtkButton" id="select_file_button">
+                            <property name="label">Browse...</property>
+                            <property name="action-name">window.select-file</property>
+                          </object>
+                        </child>
+                      </object>
+                    </child>
+                    <child>
+                      <object class="GtkLabel">
+                        <property name="label">Select device:</property>
+                        <property name="halign">1</property>
+                      </object>
+                    </child>
+                    <child>
+                      <object class="GtkBox">
+                        <property name="orientation">0</property>
+                        <property name="spacing">10</property>
+                        <child>
+                          <object class="GtkComboBoxText" id="device_combo">
+                            <property name="valign">3</property>
+                          </object>
+                        </child>
+                        <child>
+                          <object class="GtkButton" id="refresh_devices_button">
+                            <property name="label">Refresh</property>
+                            <property name="action-name">window.refresh-devices</property>
+                          </object>
+                        </child>
+                      </object>
+                    </child>
+                    <child>
+                      <object class="GtkButton" id="send_file_button">
+                        <property name="label">Send File</property>
+                        <property name="action-name">window.send-file</property>
+                        <property name="sensitive">false</property>
+                      </object>
+                    </child>
+                    <child>
+                      <object class="GtkLabel">
+                        <property name="label">Transfer Log:</property>
+                        <property name="halign">1</property>
+                        <property name="margin-top">10</property>
+                      </object>
+                    </child>
+                    <child>
+                      <object class="GtkScrolledWindow" id="send_log_scroll">
+                        <property name="vexpand">true</property>
+                        <property name="hscrollbar-policy">2</property>
+                        <child>
+                          <object class="GtkListBox" id="send_log_listbox">
+                            <property name="selection-mode">0</property>
+                          </object>
+                        </child>
+                      </object>
+                    </child>
                   </object>
                 </child>
               </object>

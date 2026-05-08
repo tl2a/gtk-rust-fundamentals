@@ -2,9 +2,9 @@ using Gtk 4.0;
 using Adw 1;
 
 template $MainWindow : Adw.ApplicationWindow {
-  default-width: 800;
-  default-height: 600;
-  title: "GTK Rust Demo";
+  default-width: 900;
+  default-height: 650;
+  title: "LocalSend";
 
   content: Adw.OverlaySplitView split_view {
     collapsed: false;
@@ -33,20 +33,118 @@ template $MainWindow : Adw.ApplicationWindow {
           icon-name: "sidebar-show-symbolic";
           active: false;
         }
+
+        [end]
+        Button start_stop_button {
+          label: "Start Receiving";
+          action-name: "window.start-stop";
+        }
       }
 
-      Box {
-        orientation: vertical;
-        valign: center;
-        halign: center;
-        margin-top: 10;
-        margin-bottom: 10;
-        margin-start: 10;
-        margin-end: 10;
+      Gtk.Notebook notebook {
+        show-tabs: true;
+        show-border: true;
 
-        Label {
-          label: "Welcome to GTK Rust Demo\n\nThis is a simple demonstration of GTK4 with libadwaita";
-          use-markup: true;
+        // Receive tab
+        Gtk.Label {
+          label: "Receive";
+        }
+
+        Box {
+          orientation: vertical;
+          margin-top: 10;
+          margin-bottom: 10;
+          margin-start: 10;
+          margin-end: 10;
+          vexpand: true;
+
+          Label {
+            label: "Received Files";
+            halign: start;
+          }
+
+          ScrolledWindow log_scroll {
+            vexpand: true;
+            hscrollbar-policy: never;
+
+            ListBox log_listbox {
+              selection-mode: none;
+            }
+          }
+        }
+
+        // Send tab
+        Gtk.Label {
+          label: "Send";
+        }
+
+        Box {
+          orientation: vertical;
+          margin-top: 10;
+          margin-bottom: 10;
+          margin-start: 10;
+          margin-end: 10;
+          spacing: 15;
+
+          Label {
+            label: "File to send:";
+            halign: start;
+          }
+
+          Box {
+            orientation: horizontal;
+            spacing: 10;
+
+            Entry file_path_entry {
+              placeholder-text: "Select a file...";
+              editable: false;
+            }
+
+            Button select_file_button {
+              label: "Browse...";
+              action-name: "window.select-file";
+            }
+          }
+
+          Label {
+            label: "Select device:";
+            halign: start;
+          }
+
+          Box {
+            orientation: horizontal;
+            spacing: 10;
+
+            ComboBoxText device_combo {
+              valign: center;
+            }
+
+            Button refresh_devices_button {
+              label: "Refresh";
+              action-name: "window.refresh-devices";
+            }
+          }
+
+          Button send_file_button {
+            label: "Send File";
+            action-name: "window.send-file";
+            sensitive: false;
+          }
+
+          Label {
+            label: "Transfer Log:";
+            halign: start;
+            margin-top: 10;
+          }
+
+          ScrolledWindow send_log_scroll {
+            vexpand: true;
+            hscrollbar-policy: never;
+
+            ListBox send_log_listbox {
+              selection-mode: none;
+            }
+          }
         }
       }
     };
