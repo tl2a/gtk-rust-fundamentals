@@ -4,7 +4,7 @@ using Adw 1;
 template $MainWindow : Adw.ApplicationWindow {
   default-width: 900;
   default-height: 650;
-  title: "LocalSend";
+  title: "LocalSend GTK";
 
   content: Adw.OverlaySplitView split_view {
     collapsed: false;
@@ -12,15 +12,84 @@ template $MainWindow : Adw.ApplicationWindow {
 
     sidebar: Box {
       orientation: vertical;
-      spacing: 10;
-      margin-top: 10;
-      margin-bottom: 10;
-      margin-start: 10;
-      margin-end: 10;
+      spacing: 0;
       vexpand: true;
 
-      Label {
-        label: "Sidebar Content";
+      // Sidebar header
+      Label sidebar_header {
+        label: "<b>Available Actions</b>";
+        halign: start;
+        valign: start;
+        margin-top: 15;
+        margin-bottom: 15;
+        margin-start: 15;
+        margin-end: 10;
+        use-markup: true;
+      }
+
+      // Navigation buttons
+      Box nav_box {
+        orientation: vertical;
+        spacing: 0;
+        vexpand: true;
+
+        Button receive_btn {
+          action-name: "window.switch-receive";
+          halign: fill;
+          hexpand: true;
+          valign: fill;
+          margin-start: 10;
+          margin-end: 10;
+          margin-top: 3;
+          margin-bottom: 3;
+
+          Box {
+            orientation: horizontal;
+            spacing: 10;
+
+            Image receive_icon {
+              icon-name: "network-server-symbolic";
+            }
+
+            Label receive_label {
+              label: "Receive";
+            }
+
+            Image receive_indicator {
+              icon-name: "go-next-symbolic";
+              visible: false;
+            }
+          }
+        }
+
+        Button send_btn {
+          action-name: "window.switch-send";
+          halign: fill;
+          hexpand: true;
+          valign: fill;
+          margin-start: 10;
+          margin-end: 10;
+          margin-top: 3;
+          margin-bottom: 3;
+
+          Box {
+            orientation: horizontal;
+            spacing: 10;
+
+            Image send_icon {
+              icon-name: "document-send-symbolic";
+            }
+
+            Label send_label {
+              label: "Send";
+            }
+
+            Image send_indicator {
+              icon-name: "go-next-symbolic";
+              visible: false;
+            }
+          }
+        }
       }
     };
 
@@ -31,120 +100,184 @@ template $MainWindow : Adw.ApplicationWindow {
         [start]
         ToggleButton sidebar_toggle {
           icon-name: "sidebar-show-symbolic";
-          active: false;
-        }
-
-        [end]
-        Button start_stop_button {
-          label: "Start Receiving";
-          action-name: "window.start-stop";
+          active: true;
         }
       }
 
-      Gtk.Notebook notebook {
-        show-tabs: true;
-        show-border: true;
+      Adw.ViewStack view_stack {
+        vexpand: true;
+        hexpand: true;
 
-        // Receive tab
-        Gtk.Label {
-          label: "Receive";
-        }
-
-        Box {
-          orientation: vertical;
-          margin-top: 10;
-          margin-bottom: 10;
-          margin-start: 10;
-          margin-end: 10;
-          vexpand: true;
-
-          Label {
-            label: "Received Files";
-            halign: start;
-          }
-
-          ScrolledWindow log_scroll {
+        // Receive tab (default)
+        Adw.ViewStackPage receive_view {
+          name: "receive_view";
+          child: Box {
+            orientation: vertical;
             vexpand: true;
-            hscrollbar-policy: never;
+            hexpand: true;
+            spacing: 8;
 
-            ListBox log_listbox {
-              selection-mode: none;
+            Box top_bar {
+              orientation: horizontal;
+              halign: center;
+              hexpand: true;
+              margin-top: 10;
+              margin-bottom: 5;
+              margin-start: 15;
+              margin-end: 15;
+
+              Button start_stop_button {
+                label: "Start Receiving";
+                action-name: "window.start-stop";
+                halign: center;
+              }
             }
-          }
+
+            Box receive_status_box {
+              orientation: vertical;
+              hexpand: true;
+              valign: center;
+              margin-bottom: 5;
+
+              Label status_label {
+                label: "";
+                halign: center;
+                valign: center;
+              }
+
+              Spinner receive_spinner {
+                halign: center;
+                valign: center;
+              }
+            }
+
+            Box received_box {
+              orientation: vertical;
+              vexpand: true;
+              hexpand: true;
+              margin-top: 8;
+              margin-bottom: 10;
+              margin-start: 15;
+              margin-end: 15;
+
+              Label received_label {
+                label: "Received Files";
+                halign: start;
+                margin-bottom: 8;
+              }
+
+              ScrolledWindow received_scroll {
+                vexpand: true;
+                hexpand: true;
+                hscrollbar-policy: never;
+
+                Frame received_frame {
+                  ListBox received_listbox {
+                    selection-mode: none;
+                  }
+                }
+              }
+            }
+          };
         }
 
         // Send tab
-        Gtk.Label {
-          label: "Send";
-        }
-
-        Box {
-          orientation: vertical;
-          margin-top: 10;
-          margin-bottom: 10;
-          margin-start: 10;
-          margin-end: 10;
-          spacing: 15;
-
-          Label {
-            label: "File to send:";
-            halign: start;
-          }
-
-          Box {
-            orientation: horizontal;
-            spacing: 10;
-
-            Entry file_path_entry {
-              placeholder-text: "Select a file...";
-              editable: false;
-            }
-
-            Button select_file_button {
-              label: "Browse...";
-              action-name: "window.select-file";
-            }
-          }
-
-          Label {
-            label: "Select device:";
-            halign: start;
-          }
-
-          Box {
-            orientation: horizontal;
-            spacing: 10;
-
-            ComboBoxText device_combo {
-              valign: center;
-            }
-
-            Button refresh_devices_button {
-              label: "Refresh";
-              action-name: "window.refresh-devices";
-            }
-          }
-
-          Button send_file_button {
-            label: "Send File";
-            action-name: "window.send-file";
-            sensitive: false;
-          }
-
-          Label {
-            label: "Transfer Log:";
-            halign: start;
-            margin-top: 10;
-          }
-
-          ScrolledWindow send_log_scroll {
+        Adw.ViewStackPage send_view {
+          name: "send_view";
+          child: Box {
+            orientation: vertical;
             vexpand: true;
-            hscrollbar-policy: never;
+            hexpand: true;
+            spacing: 8;
 
-            ListBox send_log_listbox {
-              selection-mode: none;
+            Box file_selection_box {
+              orientation: vertical;
+              margin-top: 10;
+              margin-start: 15;
+              margin-end: 15;
+              margin-bottom: 5;
+
+              Label file_label {
+                label: "File to send";
+                halign: start;
+                margin-bottom: 5;
+              }
+
+              Box file_box {
+                orientation: horizontal;
+                spacing: 8;
+                hexpand: true;
+
+                Entry file_path_entry {
+                  placeholder-text: "Select a file...";
+                  editable: false;
+                  hexpand: true;
+                }
+
+                Button select_file_button {
+                  label: "Browse";
+                  action-name: "window.select-file";
+                }
+
+                Button refresh_devices_button {
+                  label: "Refresh";
+                  action-name: "window.refresh-devices";
+                }
+              }
             }
-          }
+
+            Box device_box {
+              orientation: vertical;
+              vexpand: true;
+              hexpand: true;
+              margin-top: 8;
+              margin-bottom: 5;
+              margin-start: 15;
+              margin-end: 15;
+
+              Label device_label {
+                label: "Available devices";
+                halign: start;
+                margin-bottom: 8;
+              }
+
+              Box spinner_box {
+                orientation: vertical;
+                hexpand: true;
+                visible: false;
+
+                Spinner device_spinner {
+                  halign: center;
+                  valign: center;
+                }
+              }
+
+              ScrolledWindow device_scroll {
+                vexpand: true;
+                hexpand: true;
+                hscrollbar-policy: never;
+
+                Frame device_frame {
+                  ListBox device_listbox {
+                    selection-mode: single;
+                  }
+                }
+              }
+            }
+
+            Box status_box {
+              orientation: vertical;
+              margin-top: 5;
+              margin-bottom: 10;
+              margin-start: 15;
+              margin-end: 15;
+
+              Label send_status_label {
+                label: "";
+                halign: center;
+              }
+            }
+          };
         }
       }
     };
